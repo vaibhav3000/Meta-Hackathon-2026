@@ -1,0 +1,25 @@
+spec_version: 1
+name: email_triage_env
+version: "1.0.0"
+description: >
+  Email triage RL environment. An agent reads real-world emails and must
+  classify priority (easy), categorize and draft replies (medium), and
+  triage a five-email inbox with ranking and routing (hard).
+type: environment
+runtime: docker
+port: 7860
+tags:
+  - openenv
+  - email
+  - nlp
+  - real-world
+tasks:
+  - name: classify_priority
+    difficulty: easy
+    description: Classify the priority of a single email as low, medium, high, or urgent.
+  - name: categorize_and_summarize
+    difficulty: medium
+    description: Label the email category and draft a one-sentence customer reply.
+  - name: inbox_triage
+    difficulty: hard
+    description: Rank five emails by urgency and assign each to the correct department.
