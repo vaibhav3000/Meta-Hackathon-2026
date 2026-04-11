@@ -30,7 +30,10 @@ if HF_TOKEN is None:
 
 # IMPORTANT: After deploying to HF Spaces, replace the default below
 # with your actual space URL, e.g. https://vaibhav3000-email-triage-env.hf.space
-"https://NINJA2412-email-triage-env.hf.space"
+ENV_BASE_URL = os.getenv(
+    "ENV_BASE_URL",
+    "https://NINJA2412-email-triage-env.hf.space",
+)
 
 # ---- LLM client ----
 llm_client = OpenAI(base_url=API_BASE_URL, api_key=HF_TOKEN)
@@ -91,7 +94,7 @@ def run_task(task_name: str) -> None:
             f"[START] task={task_name} env={BENCHMARK} model={MODEL_NAME}"
         )
         print(
-            f"[END] success=false steps=0 rewards="
+            f"[END] success=false steps=0 rewards=0.00"
         )
         return
 

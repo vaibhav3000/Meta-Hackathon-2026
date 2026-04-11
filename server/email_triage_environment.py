@@ -92,7 +92,7 @@ def _grade_classify_priority(response: str) -> float:
 
 
 def _grade_categorize_and_summarize(response: str) -> float:
-    r = response.lower()
+    r = response.lower().strip()
     score = 0.0
     # Category scoring (0.5)
     if re.search(r"category\s*:\s*billing", r):
@@ -126,7 +126,7 @@ def _grade_inbox_triage(response: str) -> float:
     expected_depts = {1: "hr", 2: "tech", 3: "tech", 4: "sales", 5: "tech"}
 
     score = 0.0
-    r = response.lower()
+    r = response.lower().strip()
 
     ranking_match = re.search(r"rankings?\s*:\s*(.+)", r)
     if ranking_match:
