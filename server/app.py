@@ -22,6 +22,7 @@ app.add_middleware(
     allow_headers=["*"],
 )
 
+MAX_SESSIONS = 1000
 sessions: Dict[str, EmailTriageEnvironment] = {}
 
 
@@ -135,6 +136,12 @@ def reset(req: ResetRequest = None):
     env = EmailTriageEnvironment()
     obs = env.reset(task_name=req.task_name)
     obs.reward = 0.01
+
+    if len(sessions) >= MAX_SESSIONS:
+        # Evict oldest session (dicts maintain insertion order in Py3.7+)
+        oldest_sid = next(iter(sessions))
+        sessions.pop(oldest_sid, None)
+
     sessions[sid] = env
     return {"session_id": sid, "observation": obs.model_dump()}
 
