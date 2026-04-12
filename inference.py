@@ -94,7 +94,7 @@ def run_task(task_name: str) -> None:
             f"[START] task={task_name} env={BENCHMARK} model={MODEL_NAME}"
         )
         print(
-            f"[END] success=false steps=0 rewards=0.01"
+            f"[END] success=false steps=0 score=0.01 rewards=0.01"
         )
         return
 
@@ -126,9 +126,10 @@ def run_task(task_name: str) -> None:
     )
 
     rewards_str = ",".join(f"{r:.2f}" for r in rewards)
-    success_str = "true" if reward > 0.0 else "false"
+    score = rewards[-1] if rewards else 0.01
+    success_str = "true" if score > 0.01 else "false"
     print(
-        f"[END] success={success_str} steps={step_num} rewards={rewards_str}"
+        f"[END] success={success_str} steps={step_num} score={score:.2f} rewards={rewards_str}"
     )
 
 
