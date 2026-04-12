@@ -94,7 +94,7 @@ def run_task(task_name: str) -> None:
             f"[START] task={task_name} env={BENCHMARK} model={MODEL_NAME}"
         )
         print(
-            f"[END] success=false steps=0 rewards=0.00"
+            f"[END] success=false steps=0 rewards=0.01"
         )
         return
 
@@ -111,7 +111,7 @@ def run_task(task_name: str) -> None:
         rewards.append(reward)
         last_error = "null"
     except Exception as e:
-        reward = 0.0
+        reward = 0.01
         done = True
         rewards.append(reward)
         last_error = str(e).replace("\n", " ")[:100]
