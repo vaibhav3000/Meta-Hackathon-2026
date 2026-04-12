@@ -14,7 +14,7 @@ class EmailTriageObservation(BaseModel):
     instruction: str = ""
     email_content: str = ""
     feedback: str = ""
-    reward: float = 0.0
+    reward: float = 0.01
     done: bool = False
 
 

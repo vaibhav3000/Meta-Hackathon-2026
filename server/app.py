@@ -134,6 +134,7 @@ def reset(req: ResetRequest = None):
     sid = req.session_id or str(uuid.uuid4())
     env = EmailTriageEnvironment()
     obs = env.reset(task_name=req.task_name)
+    obs.reward = 0.01
     sessions[sid] = env
     return {"session_id": sid, "observation": obs.model_dump()}
 
@@ -151,6 +152,7 @@ def step(req: StepRequest):
     if obs.done:
         sessions.pop(req.session_id, None)
     reward = max(0.01, min(0.99, float(obs.reward)))
+    obs.reward = reward
     return {
         "observation": obs.model_dump(),
         "reward": reward,
