@@ -8,6 +8,11 @@ except ImportError:
     from models import EmailTriageAction, EmailTriageObservation, EmailTriageState
 
 
+def clamp(score: float) -> float:
+    """Clamp score to strictly (0.01, 0.99) — OpenEnv validator rejects 0.0 and 1.0."""
+    return max(0.01, min(0.99, score))
+
+
 TASKS = {
     "classify_priority": {
         "difficulty": "easy",
@@ -83,12 +88,12 @@ TASKS = {
 def _grade_classify_priority(response: str) -> float:
     r = response.lower().strip()
     if "urgent" in r:
-        return 1.0
+        return clamp(1.0)
     elif "high" in r:
-        return 0.35
+        return clamp(0.35)
     elif "medium" in r:
-        return 0.1
-    return 0.0
+        return clamp(0.1)
+    return clamp(0.0)
 
 
 def _grade_categorize_and_summarize(response: str) -> float:
@@ -109,7 +114,7 @@ def _grade_categorize_and_summarize(response: str) -> float:
     ]
     if any(word in r for word in action_words):
         score += 0.3
-    return min(score, 1.0)
+    return clamp(score)
 
 
 def _grade_inbox_triage(response: str) -> float:
@@ -148,7 +153,7 @@ def _grade_inbox_triage(response: str) -> float:
             if expected_dept in got or got in expected_dept:
                 score += 0.1
 
-    return min(score, 1.0)
+    return clamp(score)
 
 
 GRADERS = {
