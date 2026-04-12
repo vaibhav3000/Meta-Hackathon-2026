@@ -150,9 +150,10 @@ def step(req: StepRequest):
     obs = env.step(action)
     if obs.done:
         sessions.pop(req.session_id, None)
+    reward = max(0.01, min(0.99, float(obs.reward)))
     return {
         "observation": obs.model_dump(),
-        "reward": obs.reward,
+        "reward": reward,
         "done": obs.done,
         "info": {"feedback": obs.feedback},
     }
